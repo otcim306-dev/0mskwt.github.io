@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KWT — Премиум решения</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Marck+Script&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: linear-gradient(160deg, #e8f0ff 0%, #f5e6f0 45%, #dfe8ff 100%);
+    color: #2a2a3a; overflow-x: hidden;
+    font-family: 'Comfortaa', 'Segoe UI', sans-serif;
+    position: relative; min-height: 100vh;
+  }
+
+  .anime-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .anime-bg::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 10%, #ffffffcc 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 90%, #cfe0ffaa 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, #ffe6f2aa 0%, transparent 70%);
+  }
+  .petal {
+    position: absolute; width: 12px; height: 12px;
+    background: radial-gradient(circle, #ffffff, #ffc4dc);
+    border-radius: 50% 0 50% 0; opacity: 0.8;
+    box-shadow: 0 0 8px #ffc4dc; animation: fall 11s linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.9; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+  .snow {
+    position: absolute; color: #ffffff; font-size: 14px;
+    opacity: 0.7; text-shadow: 0 0 10px #9fc4ff;
+    animation: snowFloat 16s infinite ease-in-out;
+  }
+  @keyframes snowFloat {
+    0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.2; }
+    50% { transform: translateY(-100vh) translateX(25px) rotate(180deg); opacity: 0.85; }
+  }
+  .ribbon {
+    position: absolute; width: 10px; height: 30px;
+    background: linear-gradient(180deg, #e63946, #ff7b89);
+    border-radius: 0 0 50% 50%; opacity: 0.5;
+    animation: ribbonFloat 14s infinite ease-in-out;
+    box-shadow: 0 0 10px #e6394666;
+  }
+  @keyframes ribbonFloat {
+    0%, 100% { transform: translateY(0) rotate(-10deg); opacity: 0.2; }
+    50% { transform: translateY(-80vh) rotate(15deg); opacity: 0.7; }
+  }
+
+  .marquee-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1100;
+    background: linear-gradient(90deg, #e63946, #6b9fff, #e63946);
+    background-size: 200% auto;
+    animation: shine 6s linear infinite;
+    color: #fff; padding: 6px 0;
+    overflow: hidden; white-space: nowrap;
+    font-weight: 800; font-size: 13px;
+    letter-spacing: 2px;
+    box-shadow: 0 2px 15px #e6394666;
+  }
+  .marquee-track {
+    display: inline-block; padding-left: 100%;
+    animation: marquee 25s linear infinite;
+  }
+  .marquee-track span { margin-right: 60px; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  header {
+    position: fixed; top: 28px; left: 0; right: 0; z-index: 1000;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(18px);
+    padding: 18px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid #e6394644;
+    box-shadow: 0 4px 25px #9fc4ff33;
+  }
+  .logo {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 30px; font-weight: 900; letter-spacing: 3px;
+    background: linear-gradient(90deg, #e63946, #6b9fff, #e63946);
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite; cursor: pointer;
+    filter: drop-shadow(0 0 8px #e6394666);
+  }
+  @keyframes shine { to { background-position: 200% center; } }
+
+  nav { display: flex; align-items: center; }
+  nav a {
+    color: #4a4a6a; margin-left: 30px; text-decoration: none;
+    font-weight: 700; transition: .3s; font-size: 15px;
+    cursor: pointer; position: relative; letter-spacing: 1px;
+  }
+  nav a::after {
+    content: "❄"; position: absolute;
+    bottom: -14px; left: 50%;
+    transform: translateX(-50%) scale(0);
+    color: #6b9fff; font-size: 12px; transition: .3s;
+  }
+  nav a:hover { color: #e63946; text-shadow: 0 0 10px #e6394666; }
+  nav a:hover::after { transform: translateX(-50%) scale(1); }
+
+  .burger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 5px; z-index: 1001;
+  }
+  .burger span {
+    width: 28px; height: 3px; background: #e63946;
+    border-radius: 3px; transition: .3s;
+    box-shadow: 0 0 8px #e6394666;
+  }
+  .burger.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+  .burger.active span:nth-child(2) { opacity: 0; }
+  .burger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 160px 40px 80px;
+    position: relative; z-index: 1;
+  }
+  .hero-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    width: 100%;
+  }
+  .hero-content { text-align: left; }
+  .hero .promo-banner {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, #ffe6f0, #e6f0ff);
+    border: 2px solid #e63946;
+    border-radius: 50px;
+    padding: 8px 20px;
+    margin-bottom: 20px;
+    font-size: 13px; font-weight: 800; color: #e63946;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 20px #e6394644;
+    animation: pulsePromo 2s infinite;
+    text-transform: uppercase;
+  }
+  @keyframes pulsePromo {
+    0%, 100% { transform: scale(1); box-shadow: 0 4px 20px #e6394644; }
+    50% { transform: scale(1.05); box-shadow: 0 4px 35px #e6394688; }
+  }
+  .hero .promo-banner .fire { font-size: 18px; animation: fireWiggle 1s infinite; }
+  @keyframes fireWiggle {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  .hero .tagline {
+    font-family: 'Marck Script', cursive;
+    font-size: 30px; color: #e63946;
+    margin-bottom: 10px; letter-spacing: 2px;
+    text-shadow: 0 0 15px #e6394666;
+    display: block;
+  }
+  .hero h1 {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: clamp(64px, 10vw, 140px);
+    font-weight: 900; letter-spacing: 8px;
+    background: linear-gradient(90deg, #e63946, #6b9fff, #e63946, #6b9fff);
+    background-size: 300% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shine 5s linear infinite;
+    filter: drop-shadow(0 6px 25px #6b9fff88);
+    line-height: 1; margin: 10px 0 20px;
+  }
+  .hero .subtitle {
+    font-size: 19px; color: #4a4a6a;
+    letter-spacing: 1px; line-height: 1.7;
+    font-weight: 600; margin-bottom: 30px;
+  }
+  .hero .subtitle .accent {
+    color: #e63946; font-weight: 700;
+    text-shadow: 0 0 10px #e6394666;
+  }
+  .btn {
+    padding: 18px 54px;
+    background: linear-gradient(135deg, #e63946, #6b9fff);
+    color: #fff; border: none; border-radius: 50px;
+    font-size: 17px; font-weight: 800; letter-spacing: 2px;
+    cursor: pointer; transition: .3s; text-decoration: none;
+    display: inline-block; position: relative; z-index: 1;
+    box-shadow: 0 8px 30px #e6394666, 0 4px 20px #6b9fff66;
+    font-family: 'Comfortaa', sans-serif;
+  }
+  .btn:hover {
+    box-shadow: 0 12px 40px #e6394688, 0 6px 30px #6b9fff88;
+    transform: translateY(-3px) scale(1.05);
+  }
+
+  .hero-image-wrap {
+    position: relative;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .hero-image-frame {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 1 / 1;
+    border-radius: 32px;
+    overflow: hidden;
+    border: 4px solid #ffffff;
+    box-shadow:
+      0 25px 70px #e6394666,
+      0 0 100px #6b9fff55,
+      inset 0 0 40px #ffffff44;
+    animation: heroFloat 6s ease-in-out infinite;
+    background: linear-gradient(135deg, #ffe6f0, #e6f0ff);
+  }
+  @keyframes heroFloat {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-15px) rotate(1deg); }
+  }
+  .hero-image-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: .5s;
+  }
+  .hero-image-frame:hover img { transform: scale(1.05); }
+
+  .hero-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffe6f0 0%, #e6f0ff 100%);
+    color: #e63946;
+    gap: 10px;
+  }
+  .hero-placeholder .ph-snow {
+    font-size: 90px;
+    color: #6b9fff;
+    animation: spin 8s linear infinite;
+    filter: drop-shadow(0 0 25px #6b9fff);
+  }
+  .hero-placeholder .ph-title {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    background: linear-gradient(90deg, #e63946, #6b9fff, #e63946);
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+  }
+
+  .hero-image-wrap .float-badge {
+    position: absolute;
+    background: linear-gradient(135deg, #e63946, #6b9fff);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 900; font-size: 13px;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 25px #e6394688;
+    animation: badgeFloat 3s ease-in-out infinite;
+    z-index: 2; white-space: nowrap;
+  }
+  .float-badge.badge-1 { top: 10px; right: -10px; animation-delay: 0s; }
+  .float-badge.badge-2 { bottom: 40px; left: -20px; animation-delay: 1s; }
+  .float-badge.badge-3 { bottom: -10px; right: 30px; animation-delay: 2s; }
+  @keyframes badgeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .products { padding: 100px 40px; max-width: 1200px; margin: 0 auto; scroll-margin-top: 120px; position: relative; z-index: 1; }
+  .products h2 {
+    text-align: center; font-family: 'Comfortaa', sans-serif;
+    font-size: 42px; margin-bottom: 15px;
+    color: #2a2a3a; letter-spacing: 3px;
+    text-shadow: 0 2px 15px #6b9fff55;
+  }
+  .products h2 .snow-icon {
+    display: inline-block; color: #6b9fff;
+    animation: spin 6s linear infinite;
+    filter: drop-shadow(0 0 10px #6b9fff);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .products .subtitle {
+    text-align: center; color: #6a6a8a; margin-bottom: 60px;
+    font-size: 16px; letter-spacing: 1px; font-style: italic;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+  .card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(245, 240, 255, 0.95) 100%);
+    border: 2px solid #d8e2ff; border-radius: 24px;
+    padding: 40px 30px; text-align: center;
+    transition: .4s; position: relative; overflow: hidden;
+    box-shadow: 0 8px 30px #9fc4ff33;
+    backdrop-filter: blur(10px);
+  }
+  .card::before {
+    content: ""; position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(from 0deg, transparent, #e6394633, #6b9fff33, transparent 30%);
+    animation: rotate 4s linear infinite;
+    opacity: 0; transition: .5s;
+  }
+  .card:hover::before { opacity: 1; }
+  @keyframes rotate { to { transform: rotate(360deg); } }
+  .card:hover {
+    border-color: #e63946; transform: translateY(-10px);
+    box-shadow: 0 20px 60px #e6394655, 0 0 80px #6b9fff44;
+  }
+  .card > * { position: relative; z-index: 1; }
+  .badge {
+    position: absolute; top: 20px; right: 20px;
+    background: linear-gradient(90deg, #e63946, #6b9fff);
+    color: #fff; padding: 6px 14px; border-radius: 20px;
+    font-size: 11px; font-weight: 900; letter-spacing: 1px;
+    z-index: 2; box-shadow: 0 4px 15px #e6394666;
+  }
+  .side-sticker {
+    position: absolute; top: 50%; left: -8px;
+    transform: translateY(-50%) rotate(-90deg);
+    transform-origin: left center;
+    background: linear-gradient(90deg, #e63946, #ff7b89);
+    color: #fff; padding: 6px 16px;
+    border-radius: 0 12px 12px 0;
+    font-size: 11px; font-weight: 900; letter-spacing: 2px;
+    box-shadow: 0 4px 15px #e6394688;
+    animation: stickerGlow 2s infinite;
+    white-space: nowrap; z-index: 3;
+  }
+  @keyframes stickerGlow {
+    0%, 100% { box-shadow: 0 4px 15px #e6394688; }
+    50% { box-shadow: 0 4px 30px #e63946cc; }
+  }
+  .card h3 {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 26px; margin-bottom: 8px;
+    color: #e63946; letter-spacing: 2px; font-weight: 900;
+    text-shadow: 0 0 10px #e6394633;
+  }
+  .card .duration {
+    color: #6a6a8a; font-size: 13px; margin-bottom: 20px;
+    text-transform: uppercase; letter-spacing: 2px; font-style: italic;
+  }
+  .card .price {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 48px; font-weight: 900;
+    background: linear-gradient(90deg, #e63946, #6b9fff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin: 20px 0;
+    filter: drop-shadow(0 4px 12px #6b9fff66);
+  }
+  .card .price span { font-size: 20px; color: #6a6a8a; -webkit-text-fill-color: #6a6a8a; }
+  .card ul { list-style: none; text-align: left; margin: 30px 0; color: #4a4a6a; font-size: 15px; }
+  .card ul li {
+    padding: 10px 0; border-bottom: 1px solid #d8e2ff;
+    display: flex; align-items: center; font-weight: 600;
+  }
+  .card ul li:last-child { border-bottom: none; }
+  .card ul li::before {
+    content: "❄"; color: #6b9fff; margin-right: 12px;
+    font-size: 16px; filter: drop-shadow(0 0 5px #6b9fff);
+    font-weight: 900;
+  }
+  .card .btn {
+    width: 100%; padding: 14px;
+    background: transparent; color: #e63946;
+    border: 2px solid #e63946;
+    box-shadow: 0 0 20px #e6394633;
+    font-size: 15px; border-radius: 50px; letter-spacing: 1px;
+  }
+  .card .btn:hover {
+    background: linear-gradient(135deg, #e63946, #6b9fff);
+    color: #fff; box-shadow: 0 0 30px #e6394666;
+  }
+  .card.featured {
+    border-color: #e63946;
+    background: linear-gradient(180deg, rgba(255, 240, 245, 0.98) 0%, rgba(240, 245, 255, 0.98) 100%);
+    box-shadow: 0 8px 40px #e6394644;
+  }
+  .card.featured .price {
+    background: linear-gradient(90deg, #6b9fff, #e63946);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .promo-block {
+    padding: 60px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .promo-inner {
+    background: linear-gradient(135deg, #e63946, #6b9fff);
+    border-radius: 24px;
+    padding: 40px 35px;
+    text-align: center; color: #fff;
+    box-shadow: 0 15px 50px #e6394666, 0 0 80px #6b9fff44;
+    position: relative; overflow: hidden;
+    animation: promoPulse 3s infinite;
+  }
+  @keyframes promoPulse {
+    0%, 100% { box-shadow: 0 15px 50px #e6394666, 0 0 80px #6b9fff44; }
+    50% { box-shadow: 0 15px 70px #e6394688, 0 0 100px #6b9fff66; }
+  }
+  .promo-inner::before {
+    content: "";
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, #ffffff33 0%, transparent 60%);
+    animation: rotate 10s linear infinite;
+  }
+  .promo-inner > * { position: relative; z-index: 1; }
+  .promo-inner .promo-emoji {
+    font-size: 48px; margin-bottom: 15px;
+    display: inline-block;
+    animation: fireWiggle 1s infinite;
+  }
+  .promo-inner h3 {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 32px; margin-bottom: 12px;
+    font-weight: 900; letter-spacing: 2px;
+    text-shadow: 0 4px 15px #00000044;
+  }
+  .promo-inner p {
+    font-size: 16px; margin-bottom: 25px;
+    font-weight: 600; line-height: 1.6;
+    max-width: 600px;
+    margin-left: auto; margin-right: auto;
+    text-shadow: 0 2px 8px #00000044;
+  }
+  .promo-inner .promo-btn {
+    display: inline-block;
+    padding: 14px 40px;
+    background: #fff; color: #e63946;
+    border: none; border-radius: 50px;
+    font-size: 16px; font-weight: 900;
+    letter-spacing: 2px; cursor: pointer;
+    transition: .3s;
+    font-family: 'Comfortaa', sans-serif;
+    text-decoration: none;
+    box-shadow: 0 8px 25px #00000044;
+  }
+  .promo-inner .promo-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 35px #00000066;
+    background: #ffe6f0;
+  }
+
+  .reviews { padding: 80px 40px; max-width: 1100px; margin: 0 auto; scroll-margin-top: 120px; position: relative; z-index: 1; }
+  .reviews h2 {
+    text-align: center; font-family: 'Comfortaa', sans-serif;
+    font-size: 40px; margin-bottom: 15px;
+    color: #2a2a3a; letter-spacing: 3px;
+    text-shadow: 0 2px 15px #6b9fff55;
+  }
+  .reviews h2 .star-icon {
+    display: inline-block; color: #e63946;
+    animation: pulseStar 1.5s infinite;
+    filter: drop-shadow(0 0 10px #e63946);
+  }
+  @keyframes pulseStar {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2) rotate(15deg); }
+  }
+  .reviews .subtitle {
+    text-align: center; color: #6a6a8a; margin-bottom: 40px;
+    font-size: 16px; letter-spacing: 1px; font-style: italic;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px; margin-bottom: 30px;
+  }
+  .review-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(245, 240, 255, 0.95) 100%);
+    border: 2px solid #d8e2ff; border-radius: 24px;
+    padding: 30px 25px;
+    transition: .4s; position: relative;
+    box-shadow: 0 8px 30px #9fc4ff33;
+    backdrop-filter: blur(10px);
+    animation: reviewAppear .5s ease;
+  }
+  @keyframes reviewAppear {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .review-card:hover {
+    border-color: #e63946; transform: translateY(-8px);
+    box-shadow: 0 20px 50px #e6394644, 0 0 60px #6b9fff33;
+  }
+  .review-card .quote {
+    position: absolute; top: 15px; right: 20px;
+    font-size: 60px; color: #6b9fff33;
+    font-family: Georgia, serif; line-height: 1;
+    pointer-events: none;
+  }
+  .review-card .header-row {
+    display: flex; align-items: center; gap: 15px;
+    margin-bottom: 15px;
+  }
+  .review-card .avatar {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: linear-gradient(135deg, #e63946, #6b9fff);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 900; font-size: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px #6b9fff66;
+    font-family: 'Comfortaa', sans-serif;
+  }
+  .review-card .user-info { flex: 1; }
+  .review-card .user-name {
+    font-weight: 900; color: #2a2a3a; font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .review-card .user-tg { color: #6b9fff; font-size: 13px; font-weight: 700; }
+  .review-card .stars {
+    color: #e63946; font-size: 16px;
+    margin-bottom: 12px; letter-spacing: 2px;
+    filter: drop-shadow(0 0 5px #e6394666);
+  }
+  .review-card .text {
+    color: #4a4a6a; font-size: 15px; line-height: 1.7;
+    font-weight: 600; font-style: italic;
+    word-wrap: break-word; overflow-wrap: break-word;
+  }
+  .review-card .date {
+    color: #9a9ab0; font-size: 12px;
+    margin-top: 15px; font-weight: 600;
+    text-align: right;
+  }
+
+  .reviews-empty {
+    background: rgba(255, 255, 255, 0.85);
+    border: 2px dashed #6b9fff;
+    border-radius: 24px;
+    padding: 60px 30px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 30px #9fc4ff33;
+    margin-bottom: 30px;
+  }
+  .reviews-empty.hidden { display: none; }
+  .reviews-empty .empty-icon {
+    font-size: 64px; margin-bottom: 20px;
+    filter: drop-shadow(0 0 15px #6b9fff);
+    animation: floatIcon 3s ease-in-out infinite;
+  }
+  @keyframes floatIcon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .reviews-empty .empty-title {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 24px; color: #2a2a3a;
+    margin-bottom: 12px; font-weight: 900; letter-spacing: 1px;
+  }
+  .reviews-empty .empty-text {
+    color: #6a6a8a; font-size: 15px; line-height: 1.7;
+    max-width: 500px; margin: 0 auto;
+    font-weight: 600; font-style: italic;
+  }
+
+  .leave-review-wrapper { text-align: center; }
+  .leave-review-btn {
+    padding: 16px 42px;
+    background: linear-gradient(135deg, #e63946, #6b9fff);
+    color: #fff; border: none; border-radius: 50px;
+    font-size: 16px; font-weight: 800; letter-spacing: 2px;
+    cursor: pointer; transition: .3s;
+    font-family: 'Comfortaa', sans-serif;
+    box-shadow: 0 8px 30px #e6394666, 0 4px 20px #6b9fff66;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .leave-review-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 40px #e6394688, 0 6px 30px #6b9fff88;
+  }
+
+  .features { padding: 80px 40px; max-width: 1100px; margin: 0 auto; scroll-margin-top: 120px; position: relative; z-index: 1; }
+  .features h2 {
+    text-align: center; font-family: 'Comfortaa', sans-serif;
+    font-size: 36px; margin-bottom: 50px;
+    color: #e63946; letter-spacing: 3px;
+    text-shadow: 0 2px 15px #e6394633;
+  }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; }
+  .feature {
+    background: rgba(255, 255, 255, 0.85); padding: 30px;
+    border-radius: 20px; border: 2px solid #d8e2ff;
+    transition: .3s; backdrop-filter: blur(10px);
+    text-align: center; box-shadow: 0 4px 20px #9fc4ff33;
+  }
+  .feature:hover { border-color: #6b9fff; transform: translateY(-5px); box-shadow: 0 0 35px #6b9fff55; }
+  .feature .icon { font-size: 42px; margin-bottom: 15px; filter: drop-shadow(0 0 10px #6b9fff); }
+  .feature h4 { color: #2a2a3a; margin-bottom: 10px; font-size: 18px; letter-spacing: 1px; }
+  .feature p { color: #6a6a8a; font-size: 14px; line-height: 1.6; font-weight: 600; }
+
+  .faq { padding: 80px 40px; max-width: 900px; margin: 0 auto; scroll-margin-top: 120px; position: relative; z-index: 1; }
+  .faq h2 {
+    text-align: center; font-family: 'Comfortaa', sans-serif;
+    font-size: 36px; margin-bottom: 50px;
+    color: #6b9fff; letter-spacing: 3px;
+    text-shadow: 0 2px 15px #6b9fff55;
+  }
+  .faq-item {
+    background: rgba(255, 255, 255, 0.85);
+    border: 2px solid #d8e2ff;
+    border-radius: 20px; margin-bottom: 15px; overflow: hidden;
+    transition: .3s; backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px #9fc4ff22;
+  }
+  .faq-item:hover { border-color: #e63946; box-shadow: 0 0 25px #e6394633; }
+  .faq-question {
+    padding: 20px 25px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 700; color: #2a2a3a; font-size: 16px; transition: .3s;
+  }
+  .faq-question:hover { color: #e63946; }
+  .faq-question .arrow { transition: .3s; color: #e63946; font-size: 20px; }
+  .faq-item.active .faq-question .arrow { transform: rotate(180deg); }
+  .faq-answer {
+    max-height: 0; overflow: hidden; transition: max-height .4s ease;
+    color: #4a4a6a; font-size: 15px; line-height: 1.7; font-weight: 600;
+  }
+  .faq-answer-inner { padding: 0 25px 20px; }
+  .faq-item.active .faq-answer { max-height: 300px; }
+
+  footer {
+    background: rgba(255, 255, 255, 0.9); padding: 50px 40px 30px;
+    text-align: center; color: #6a6a8a;
+    border-top: 2px solid #e6394633;
+    scroll-margin-top: 120px;
+    position: relative; z-index: 1;
+    box-shadow: 0 -8px 30px #9fc4ff33;
+    backdrop-filter: blur(15px);
+  }
+  footer .logo { margin-bottom: 20px; display: inline-block; }
+  footer p { font-size: 14px; margin: 8px 0; font-weight: 600; }
+  footer a { color: #e63946; text-decoration: none; font-weight: 700; }
+  footer .disc { font-size: 12px; color: #9a9ab0; margin-top: 20px; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+  .share-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 26px;
+    background: linear-gradient(135deg, #e63946, #6b9fff);
+    color: #fff; border: none; border-radius: 50px;
+    font-size: 14px; font-weight: 800; letter-spacing: 1px;
+    cursor: pointer; transition: .3s;
+    font-family: 'Comfortaa', sans-serif;
+    box-shadow: 0 6px 20px #e6394666;
+    margin: 15px 0;
+  }
+  .share-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 30px #e6394688; }
+
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(30, 30, 60, 0.55);
+    backdrop-filter: blur(10px);
+    display: flex; justify-content: center; align-items: center;
+    padding: 20px;
+    opacity: 0; visibility: hidden; transition: .3s;
+  }
+  .modal-overlay.active { opacity: 1; visibility: visible; }
+  .modal {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f0ff 100%);
+    border: 2px solid #e63946; border-radius: 24px;
+    padding: 40px 35px; max-width: 480px; width: 100%;
+    position: relative; transform: scale(0.9); transition: .3s;
+    box-shadow: 0 0 80px #e6394655, inset 0 0 40px #6b9fff11;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal-overlay.active .modal { transform: scale(1); }
+  .modal-close {
+    position: absolute; top: 15px; right: 15px;
+    background: transparent; border: none;
+    color: #e63946; font-size: 28px; cursor: pointer;
+    width: 40px; height: 40px; border-radius: 50%;
+    transition: .3s; display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover {
+    background: #e63946; color: #fff;
+    transform: rotate(90deg); box-shadow: 0 0 20px #e63946;
+  }
+  .modal h3 {
+    color: #2a2a3a; font-size: 24px; margin-bottom: 8px;
+    text-align: center; font-family: 'Comfortaa', sans-serif;
+    letter-spacing: 2px; text-shadow: 0 2px 10px #6b9fff55;
+  }
+  .modal .plan-info {
+    text-align: center; color: #e63946; font-weight: 700;
+    margin-bottom: 25px; font-size: 15px;
+  }
+  .modal .plan-info .price-tag {
+    display: block; font-family: 'Comfortaa', sans-serif;
+    font-size: 36px; font-weight: 900;
+    background: linear-gradient(90deg, #e63946, #6b9fff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-top: 5px;
+  }
+
+  .modal-ad {
+    background: linear-gradient(135deg, #ffe6f0, #e6f0ff);
+    border: 2px dashed #e63946;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #e63946;
+    line-height: 1.5;
+    animation: pulsePromo 2.5s infinite;
+  }
+  .modal-ad .ad-emoji { font-size: 16px; margin-right: 4px; }
+
+  .yoomoney-box {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #6b9fff; border-radius: 16px;
+    padding: 18px; margin-bottom: 15px; text-align: center;
+    box-shadow: 0 4px 20px #6b9fff44, inset 0 0 20px #6b9fff11;
+  }
+  .yoomoney-box .label {
+    color: #6b9fff; font-size: 12px; font-weight: 800;
+    letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .yoomoney-box .requisite {
+    font-size: 20px; font-weight: 900; color: #2a2a3a;
+    letter-spacing: 1px; margin-bottom: 12px;
+    font-family: 'Consolas', monospace;
+    user-select: all; word-break: break-all;
+    text-shadow: 0 0 8px #6b9fff66;
+  }
+  .yoomoney-box .copy-btn {
+    padding: 10px 24px;
+    background: linear-gradient(135deg, #e63946, #6b9fff);
+    color: #fff; border: none; border-radius: 50px;
+    font-size: 14px; font-weight: 800; cursor: pointer;
+    transition: .3s; letter-spacing: 1px;
+    box-shadow: 0 4px 15px #e6394666;
+  }
+  .yoomoney-box .copy-btn:hover { box-shadow: 0 6px 25px #e6394688; transform: translateY(-2px); }
+  .yoomoney-box .copy-btn.copied { background: #2ecc71; color: #fff; }
+
+  .contact-prompt {
+    background: linear-gradient(135deg, #ffe6f0, #e6f0ff);
+    border: 2px solid #e63946; border-radius: 16px;
+    padding: 22px 18px; margin-bottom: 15px; text-align: center;
+    box-shadow: 0 4px 25px #e6394644;
+    animation: pulse-border 2s infinite;
+  }
+  @keyframes pulse-border {
+    0%, 100% { box-shadow: 0 4px 25px #e6394644; }
+    50% { box-shadow: 0 4px 45px #e6394677; }
+  }
+  .contact-prompt .prompt-text {
+    color: #2a2a3a; font-size: 14px; font-weight: 700;
+    margin-bottom: 8px; letter-spacing: 1px;
+  }
+  .contact-prompt .prompt-text b { color: #e63946; }
+  .contact-prompt .tg-username {
+    display: inline-block; font-family: 'Comfortaa', sans-serif;
+    font-size: 26px; font-weight: 900;
+    color: #e63946; letter-spacing: 1px;
+    text-decoration: none; padding: 6px 0;
+    transition: .3s; text-shadow: 0 0 12px #e6394666;
+    cursor: pointer; user-select: all;
+  }
+  .contact-prompt .tg-username:hover {
+    color: #6b9fff; text-shadow: 0 0 20px #6b9fffaa;
+  }
+  .contact-prompt .prompt-sub {
+    color: #6a6a8a; font-size: 12px;
+    margin-top: 6px; line-height: 1.5;
+    font-style: italic; font-weight: 600;
+  }
+
+  .payment-note {
+    font-size: 13px; color: #6a6a8a;
+    text-align: center; margin-bottom: 15px;
+    line-height: 1.5; font-style: italic; font-weight: 600;
+  }
+  .payment-note b { color: #e63946; }
+
+  .review-form-field {
+    width: 100%; padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #d8e2ff; border-radius: 14px;
+    color: #2a2a3a; font-size: 15px; margin-bottom: 14px;
+    transition: .3s; font-family: 'Comfortaa', sans-serif; font-weight: 600;
+  }
+  .review-form-field:focus { outline: none; border-color: #e63946; box-shadow: 0 0 20px #e6394644; }
+  .review-form-field::placeholder { color: #9a9ab0; }
+  textarea.review-form-field { resize: vertical; min-height: 100px; }
+  .review-stars-picker { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+  .review-stars-picker .star-pick {
+    font-size: 34px; color: #d8e2ff; cursor: pointer;
+    transition: .2s; user-select: none; line-height: 1;
+  }
+  .review-stars-picker .star-pick:hover,
+  .review-stars-picker .star-pick.active {
+    color: #e63946; transform: scale(1.2);
+    filter: drop-shadow(0 0 10px #e63946);
+  }
+  .review-form-submit {
+    width: 100%; padding: 16px;
+    background: linear-gradient(135deg, #e63946, #6b9fff);
+    color: #fff; border: none; border-radius: 50px;
+    font-size: 16px; font-weight: 800; letter-spacing: 1px;
+    cursor: pointer; transition: .3s;
+    font-family: 'Comfortaa', sans-serif;
+    box-shadow: 0 8px 30px #e6394666; margin-top: 5px;
+  }
+  .review-form-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 40px #e6394688; }
+
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #ffffff; color: #2a2a3a;
+    padding: 16px 30px; border-radius: 50px;
+    border: 2px solid #e63946;
+    box-shadow: 0 10px 40px #e6394666;
+    z-index: 3000; transition: .4s;
+    font-weight: 700; font-size: 15px; opacity: 0;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  .scroll-top {
+    position: fixed; bottom: 30px; right: 30px;
+    width: 55px; height: 55px;
+    background: linear-gradient(135deg, #e63946, #6b9fff);
+    color: #fff; border: none; border-radius: 50%;
+    font-size: 22px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 500; opacity: 0; visibility: hidden;
+    transition: .3s; box-shadow: 0 6px 25px #e6394666;
+    font-weight: 900;
+  }
+  .scroll-top.show { opacity: 1; visibility: visible; }
+  .scroll-top:hover { transform: translateY(-5px) scale(1.1); box-shadow: 0 10px 40px #6b9fff88; }
+
+  @media (max-width: 900px) {
+    .hero-wrap {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      text-align: center;
+    }
+    .hero-content { text-align: center; }
+    .hero .promo-banner { margin-left: auto; margin-right: auto; }
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 15px 20px; top: 24px; }
+    .burger { display: flex; }
+    nav {
+      position: fixed; top: 0; right: -100%;
+      width: 70%; height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(15px);
+      flex-direction: column; justify-content: center;
+      transition: .4s; border-left: 2px solid #e6394633;
+      box-shadow: -10px 0 40px #6b9fff44;
+    }
+    nav.active { right: 0; }
+    nav a { margin: 20px 0; font-size: 20px; display: block; text-align: center; }
+    .logo { font-size: 24px; letter-spacing: 2px; }
+    .products, .features, .faq, .reviews, .promo-block { padding: 60px 20px; }
+    .hero { padding: 140px 20px 60px; }
+    .hero h1 { font-size: 80px; letter-spacing: 5px; }
+    .hero .tagline { font-size: 26px; }
+    .hero .subtitle { font-size: 16px; }
+    .hero-image-frame { max-width: 340px; border-radius: 24px; }
+    .float-badge { font-size: 11px; padding: 8px 14px; }
+    .float-badge.badge-1 { right: -5px; top: 5px; }
+    .float-badge.badge-2 { left: -5px; }
+    .card .price { font-size: 38px; }
+    .modal { padding: 30px 20px; }
+    .contact-prompt .tg-username { font-size: 22px; }
+    .reviews-empty { padding: 40px 20px; }
+    .leave-review-btn { padding: 14px 30px; font-size: 14px; }
+    .promo-inner { padding: 30px 20px; }
+    .promo-inner h3 { font-size: 24px; }
+    .promo-inner p { font-size: 14px; }
+    .marquee-bar { font-size: 11px; padding: 5px 0; }
+    .side-sticker { display: none; }
+    .hero-placeholder .ph-snow { font-size: 70px; }
+    .hero-placeholder .ph-title { font-size: 32px; letter-spacing: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>🔥 АКЦИЯ: 2 МЕСЯЦА ВСЕГО 450₽ — ВЫГОДА 190₽!</span>
+    <span>❄ KWT — ЛУЧШИЕ РЕШЕНИЯ ДЛЯ ТВОИХ ПОБЕД ❄</span>
+    <span>⭐ ПРИВЕДИ ДРУГА — ПОЛУЧИ СКИДКУ!</span>
+    <span>⚡ МГНОВЕННАЯ АКТИВАЦИЯ ЗА 5 МИНУТ!</span>
+    <span>🔥 ТАРИФ «НАВСЕГДА» — ОБНОВЛЕНИЯ ПОЖИЗНЕННО!</span>
+  </div>
+</div>
+
+<div class="anime-bg" id="animeBg"></div>
+
+<header>
+  <div class="logo" onclick="scrollTo({top:0, behavior:'smooth'})">KWT ❄</div>
+  <nav id="nav">
+    <a href="#products">Тарифы</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#features">Почему мы</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+  <div class="burger" id="burger">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-wrap">
+    <div class="hero-content">
+      <div class="promo-banner">
+        <span class="fire">🔥</span>
+        АКЦИЯ: 2 МЕСЯЦА — 450₽ ВМЕСТО 640₽
+        <span class="fire">🔥</span>
+      </div>
+      <span class="tagline">~ аниме-стиль ~</span>
+      <h1>KWT</h1>
+      <p class="subtitle">
+        Премиальные решения для твоих побед.<br>
+        <span class="accent">Мгновенная активация, поддержка 24/7, гарантия качества.</span>
+      </p>
+      <a href="#products" class="btn">❄ ВЫБРАТЬ ТАРИФ ❄</a>
+    </div>
+
+    <div class="hero-image-wrap">
+      <div class="float-badge badge-1">❄ PREMIUM</div>
+      <div class="float-badge badge-2">⚡ БЫСТРО</div>
+      <div class="float-badge badge-3">⭐ ТОП</div>
+      <div class="hero-image-frame">
+        <div class="hero-placeholder">
+          <div class="ph-snow">❄</div>
+          <div class="ph-title">KWT</div>
+        </div>
+        <img src="hero.jpg" alt="KWT аниме"
+             style="position:relative;z-index:2;"
+             onerror="this.style.display='none';">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <h2>ТАРИФЫ <span class="snow-icon">❄</span> KWT</h2>
+  <p class="subtitle">Выбери свой срок и получи доступ мгновенно</p>
+  <div class="grid">
+    <div class="card">
+      <h3>СТАРТ</h3>
+      <div class="duration">1 месяц</div>
+      <div class="price">320<span> ₽</span></div>
+      <ul>
+        <li>Полный функционал</li>
+        <li>Обновления включены</li>
+        <li>Поддержка в чате</li>
+        <li>Активация за 5 минут</li>
+      </ul>
+      <button class="btn" data-plan="СТАРТ" data-duration="1 месяц" data-price="320">КУПИТЬ ❄</button>
+    </div>
+    <div class="card featured">
+      <div class="side-sticker">🔥 ХИТ</div>
+      <span class="badge">ХИТ ПРОДАЖ</span>
+      <h3>ОПТИМАЛ</h3>
+      <div class="duration">2 месяца</div>
+      <div class="price">450<span> ₽</span></div>
+      <ul>
+        <li>Всё из тарифа СТАРТ</li>
+        <li>Выгода 190 ₽</li>
+        <li>Приоритетная поддержка</li>
+        <li>Ранний доступ к обновлениям</li>
+      </ul>
+      <button class="btn" data-plan="ОПТИМАЛ" data-duration="2 месяца" data-price="450">КУПИТЬ ❄</button>
+    </div>
+    <div class="card">
+      <span class="badge">VIP</span>
+      <h3>НАВСЕГДА</h3>
+      <div class="duration">Lifetime</div>
+      <div class="price">3000<span> ₽</span></div>
+      <ul>
+        <li>Пожизненный доступ</li>
+        <li>Все будущие обновления</li>
+        <li>Персональная поддержка</li>
+        <li>Индивидуальные настройки</li>
+        <li>Максимальный приоритет</li>
+      </ul>
+      <button class="btn" data-plan="НАВСЕГДА" data-duration="Lifetime" data-price="3000">КУПИТЬ ❄</button>
+    </div>
+  </div>
+</section>
+
+<section class="promo-block">
+  <div class="promo-inner">
+    <div class="promo-emoji">🎁</div>
+    <h3>ПРИВЕДИ ДРУГА — ПОЛУЧИ СКИДКУ</h3>
+    <p>
+      Расскажи о KWT друзьям — и получи <b>скидку 15%</b> на следующий тариф. Чем больше друзей, тем больше скидка!
+    </p>
+    <a href="https://t.me/D00MS_KWT" target="_blank" class="promo-btn">🔥 УЗНАТЬ ПОДРОБНЕЕ</a>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <h2>ОТЗЫВЫ <span class="star-icon">★</span> КЛИЕНТОВ</h2>
+  <p class="subtitle">Твоё мнение важно для нас</p>
+
+  <div class="reviews-empty" id="reviewsEmpty">
+    <div class="empty-icon">💭</div>
+    <div class="empty-title">Пока отзывов нет</div>
+    <div class="empty-text">
+      Купил чита и хочешь поделиться впечатлениями? Оставь отзыв — он сразу появится здесь и поможет другим сделать выбор!
+    </div>
+  </div>
+
+  <div class="reviews-grid" id="reviewsGrid"></div>
+
+  <div class="leave-review-wrapper">
+    <button class="leave-review-btn" id="leaveReviewBtn">
+      ⭐ ОСТАВИТЬ ОТЗЫВ
+    </button>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <h2>ПОЧЕМУ KWT ❄</h2>
+  <div class="features-grid">
+    <div class="feature">
+      <div class="icon">🌸</div>
+      <h4>Мгновенная выдача</h4>
+      <p>Получаешь доступ сразу после оплаты — без ожидания.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🛡️</div>
+      <h4>Безопасность</h4>
+      <p>Регулярные обновления и защита от обнаружения.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">💬</div>
+      <h4>Поддержка 24/7</h4>
+      <p>Отвечаем в любое время суток, решаем любые вопросы.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">✨</div>
+      <h4>Гарантия</h4>
+      <p>Не работает — вернём деньги или заменим товар.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <h2>ЧАСТЫЕ ВОПРОСЫ ❄</h2>
+  <div class="faq-item">
+    <div class="faq-question">Как быстро я получу доступ? <span class="arrow">▼</span></div>
+    <div class="faq-answer"><div class="faq-answer-inner">Сразу после подтверждения оплаты. Обычно занимает не более 5 минут в рабочее время и до 30 минут ночью.</div></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-question">Какие способы оплаты доступны? <span class="arrow">▼</span></div>
+    <div class="faq-answer"><div class="faq-answer-inner">Оплата через <b style="color:#e63946;">ЮMoney</b> — перевод на кошелёк <b style="color:#2a2a3a;">2204120148130905</b>. После оплаты напиши в Telegram <a href="https://t.me/D00MS_KWT" target="_blank" style="color:#e63946;font-weight:700;">@D00MS_KWT</a>.</div></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-question">Есть ли гарантия возврата? <span class="arrow">▼</span></div>
+    <div class="faq-answer"><div class="faq-answer-inner">Да. Если товар не работает по нашей вине — вернём деньги или заменим на аналог в течение 24 часов.</div></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-question">Как связаться с поддержкой? <span class="arrow">▼</span></div>
+    <div class="faq-answer"><div class="faq-answer-inner">Через Telegram <a href="https://t.me/D00MS_KWT" target="_blank" style="color:#e63946;font-weight:700;">@D00MS_KWT</a> или чат на сайте. Отвечаем 24/7, среднее время ответа — 3 минуты.</div></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-question">Обновления входят в стоимость? <span class="arrow">▼</span></div>
+    <div class="faq-answer"><div class="faq-answer-inner">Да, все обновления на срок действия подписки включены. На тарифе «Навсегда» — обновления пожизненно.</div></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="logo">KWT ❄</div>
+  <p>© 2025 KWT. Все права защищены.</p>
+  <p>Связь: <a href="https://t.me/D00MS_KWT" target="_blank">@D00MS_KWT</a></p>
+  <p style="margin-top:10px;">Оплата: <b style="color:#e63946;">ЮMoney 2204120148130905</b></p>
+  <button class="share-btn" id="shareBtn">🔗 ПОДЕЛИТЬСЯ САЙТОМ</button>
+  <p class="disc">Сайт создан в демонстрационных целях. Ответственность за использование и легальность товара несёт владелец.</p>
+</footer>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">×</button>
+    <h3>Оформление заказа</h3>
+    <div class="plan-info">
+      <span id="modalPlan">Тариф</span>
+      <span class="price-tag" id="modalPrice">0 ₽</span>
+    </div>
+    <div class="modal-ad">
+      <span class="ad-emoji">🔥</span>
+      <b>СОВЕТ:</b> возьми «НАВСЕГДА» за 3000₽ — выгоднее, чем платить каждый месяц!
+    </div>
+    <div class="yoomoney-box">
+      <div class="label">💳 Реквизит для оплаты</div>
+      <div class="requisite" id="yoomoneyRequisite">2204120148130905</div>
+      <button class="copy-btn" id="copyBtn" type="button">📋 СКОПИРОВАТЬ</button>
+    </div>
+    <div class="contact-prompt">
+      <div class="prompt-text">💌 <b>Писать сюда для покупки чита:</b></div>
+      <div class="tg-username" id="tgPromptBtn">@D00MS_KWT</div>
+      <div class="prompt-sub">Пришли скриншот оплаты в Telegram и выбери нужный тариф.</div>
+    </div>
+    <p class="payment-note" style="margin-top:15px;">После оплаты напиши мне в Telegram <b>@D00MS_KWT</b> — выдам товар моментально.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="reviewModal">
+  <div class="modal">
+    <button class="modal-close" id="reviewModalClose">×</button>
+    <h3>Оставить отзыв ★</h3>
+    <div class="plan-info"><span>Расскажи о своём опыте с KWT</span></div>
+    <div class="review-stars-picker" id="starsPicker">
+      <span class="star-pick" data-star="1">★</span>
+      <span class="star-pick" data-star="2">★</span>
+      <span class="star-pick" data-star="3">★</span>
+      <span class="star-pick" data-star="4">★</span>
+      <span class="star-pick" data-star="5">★</span>
+    </div>
+    <input type="text" class="review-form-field" id="reviewName" placeholder="Твоё имя / ник" required>
+    <input type="text" class="review-form-field" id="reviewTg" placeholder="Telegram (необязательно)">
+    <textarea class="review-form-field" id="reviewText" placeholder="Напиши свой отзыв..." required></textarea>
+    <button class="review-form-submit" id="reviewSubmitBtn">ОТПРАВИТЬ ОТЗЫВ ❄</button>
+    <p class="payment-note" style="margin-top:15px;">Отзыв сразу появится на сайте и отправится в Telegram <b>@D00MS_KWT</b>.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast">Заказ отправлен!</div>
+<button class="scroll-top" id="scrollTop">↑</button>
+
+<script>
+  const TG_USERNAME = 'D00MS_KWT';
+  const YOOMONEY_WALLET = '2204120148130905';
+  const REVIEWS_KEY = 'kwt_reviews_v2';
+
+  // ===== АНИМЕ ФОН =====
+  const bg = document.getElementById('animeBg');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDelay = Math.random() * 10 + 's';
+    p.style.animationDuration = (Math.random() * 6 + 8) + 's';
+    const size = Math.random() * 10 + 6;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    bg.appendChild(p);
+  }
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('div');
+    s.className = 'snow';
+    s.textContent = '❄';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 15 + 's';
+    s.style.animationDuration = (Math.random() * 10 + 12) + 's';
+    s.style.fontSize = (Math.random() * 10 + 10) + 'px';
+    bg.appendChild(s);
+  }
+  for (let i = 0; i < 8; i++) {
+    const r = document.createElement('div');
+    r.className = 'ribbon';
+    r.style.left = Math.random() * 100 + '%';
+    r.style.top = Math.random() * 100 + '%';
+    r.style.animationDelay = Math.random() * 15 + 's';
+    r.style.animationDuration = (Math.random() * 10 + 12) + 's';
+    bg.appendChild(r);
+  }
+
+  // ===== БУРГЕР =====
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('active');
+    nav.classList.toggle('active');
+  });
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      burger.classList.remove('active');
+      nav.classList.remove('active');
+    });
+  });
+
+  // ===== МОДАЛКА ЗАКАЗА =====
+  const modal = document.getElementById('modal');
+  const modalClose = document.getElementById('modalClose');
+  const modalPlan = document.getElementById('modalPlan');
+  const modalPrice = document.getElementById('modalPrice');
+  const toast = document.getElementById('toast');
+
+  let currentOrder = {};
+
+  document.querySelectorAll('.card .btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const plan = btn.dataset.plan;
+      const duration = btn.dataset.duration;
+      const price = btn.dataset.price;
+      currentOrder = { plan, duration, price };
+      modalPlan.textContent = `${plan} · ${duration}`;
+      modalPrice.textContent = `${price} ₽`;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+    const copyBtn = document.getElementById('copyBtn');
+    copyBtn.textContent = '📋 СКОПИРОВАТЬ';
+    copyBtn.classList.remove('copied');
+  }
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  // ===== КОПИРОВАНИЕ =====
+  const copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(YOOMONEY_WALLET);
+      copyBtn.textContent = '✅ СКОПИРОВАНО';
+      copyBtn.classList.add('copied');
+      showToast('Реквизит скопирован! ❄', '#6b9fff');
+      setTimeout(() => {
+        copyBtn.textContent = '📋 СКОПИРОВАТЬ';
+        copyBtn.classList.remove('copied');
+      }, 2000);
+    } catch (err) {
+      const textarea = document.createElement('textarea');
+      textarea.value = YOOMONEY_WALLET;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      copyBtn.textContent = '✅ СКОПИРОВАНО';
+      copyBtn.classList.add('copied');
+      showToast('Реквизит скопирован! ❄', '#6b9fff');
+      setTimeout(() => {
+        copyBtn.textContent = '📋 СКОПИРОВАТЬ';
+        copyBtn.classList.remove('copied');
+      }, 2000);
+    }
+  });
+
+  const tgPromptBtn = document.getElementById('tgPromptBtn');
+  tgPromptBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('@' + TG_USERNAME);
+      showToast('Ник @D00MS_KWT скопирован! ❄', '#e63946');
+    } catch (err) {
+      const textarea = document.createElement('textarea');
+      textarea.value = '@' + TG_USERNAME;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('Ник @D00MS_KWT скопирован! ❄', '#e63946');
+    }
+  });
+
+  // ===== ОТЗЫВЫ =====
+  const reviewsGrid = document.getElementById('reviewsGrid');
+  const reviewsEmpty = document.getElementById('reviewsEmpty');
+  let memoryReviews = [];
+
+  function loadReviews() {
+    let stored = [];
+    try {
+      const raw = localStorage.getItem(REVIEWS_KEY);
+      if (raw) stored = JSON.parse(raw) || [];
+    } catch (e) { stored = []; }
+    const all = [...memoryReviews, ...stored];
+    const seen = new Set();
+    return all.filter(r => {
+      if (seen.has(r.id)) return false;
+      seen.add(r.id);
+      return true;
+    });
+  }
+
+  function saveReviews(list) {
+    memoryReviews = list;
+    try {
+      localStorage.setItem(REVIEWS_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatDate(iso) {
+    try {
+      const d = new Date(iso);
+      return d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    } catch (e) { return ''; }
+  }
+
+  function renderReviews() {
+    const list = loadReviews();
+    reviewsGrid.innerHTML = '';
+    if (list.length === 0) {
+      reviewsEmpty.classList.remove('hidden');
+      return;
+    }
+    reviewsEmpty.classList.add('hidden');
+    const sorted = [...list].reverse();
+    sorted.forEach(r => {
+      const card = document.createElement('div');
+      card.className = 'review-card';
+      const initial = (r.name || '?').trim().charAt(0).toUpperCase() || '?';
+      const starsFilled = '★'.repeat(r.stars);
+      const starsEmpty = '☆'.repeat(5 - r.stars);
+      card.innerHTML = `
+        <div class="quote">"</div>
+        <div class="header-row">
+          <div class="avatar">${escapeHtml(initial)}</div>
+          <div class="user-info">
+            <div class="user-name">${escapeHtml(r.name)}</div>
+            ${r.tg ? `<div class="user-tg">${escapeHtml(r.tg)}</div>` : ''}
+          </div>
+        </div>
+        <div class="stars">${starsFilled}${starsEmpty}</div>
+        <div class="text">${escapeHtml(r.text)}</div>
+        <div class="date">${escapeHtml(formatDate(r.date))}</div>
+      `;
+      reviewsGrid.appendChild(card);
+    });
+  }
+
+  renderReviews();
+
+  // ===== МОДАЛКА ОТЗЫВА =====
+  const reviewModal = document.getElementById('reviewModal');
+  const reviewModalClose = document.getElementById('reviewModalClose');
+  const leaveReviewBtn = document.getElementById('leaveReviewBtn');
+  const reviewSubmitBtn = document.getElementById('reviewSubmitBtn');
+  let selectedStars = 0;
+
+  leaveReviewBtn.addEventListener('click', () => {
+    reviewModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    selectedStars = 0;
+    document.querySelectorAll('.star-pick').forEach(s => s.classList.remove('active'));
+    document.getElementById('reviewName').value = '';
+    document.getElementById('reviewTg').value = '';
+    document.getElementById('reviewText').value = '';
+  });
+
+  function closeReviewModal() {
+    reviewModal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  reviewModalClose.addEventListener('click', closeReviewModal);
+  reviewModal.addEventListener('click', (e) => { if (e.target === reviewModal) closeReviewModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && reviewModal.classList.contains('active')) closeReviewModal();
+  });
+
+  document.querySelectorAll('.star-pick').forEach(star => {
+    star.addEventListener('click', () => {
+      selectedStars = parseInt(star.dataset.star);
+      document.querySelectorAll('.star-pick').forEach(s => {
+        s.classList.toggle('active', parseInt(s.dataset.star) <= selectedStars);
+      });
+    });
+  });
+
+  reviewSubmitBtn.addEventListener('click', () => {
+    const name = document.getElementById('reviewName').value.trim();
+    const tgRaw = document.getElementById('reviewTg').value.trim();
+    const text = document.getElementById('reviewText').value.trim();
+
+    if (!name || !text) {
+      showToast('Заполни имя и текст отзыва! ❄', '#e63946');
+      return;
+    }
+    if (selectedStars === 0) {
+      showToast('Поставь оценку звёздами! ★', '#e63946');
+      return;
+    }
+    const tg = tgRaw ? (tgRaw.startsWith('@') ? tgRaw : '@' + tgRaw) : '';
+    const newReview = {
+      id: Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+      name, tg, stars: selectedStars, text,
+      date: new Date().toISOString()
+    };
+    const list = loadReviews();
+    list.push(newReview);
+    saveReviews(list);
+    renderReviews();
+
+    const starsStr = '★'.repeat(selectedStars) + '☆'.repeat(5 - selectedStars);
+    const message =
+      `⭐ НОВЫЙ ОТЗЫВ KWT%0A` +
+      `━━━━━━━━━━━━━━%0A` +
+      `👤 Имя: ${name}%0A` +
+      (tg ? `📱 Telegram: ${tg}%0A` : '') +
+      `⭐ Оценка: ${starsStr}%0A` +
+      `💬 Текст: ${text}%0A` +
+      `━━━━━━━━━━━━━━%0A` +
+      `📅 ${new Date().toLocaleString('ru-RU')}`;
+
+    try {
+      window.open(`https://t.me/${TG_USERNAME}?text=${message}`, '_blank');
+    } catch (e) {}
+
+    showToast('Отзыв опубликован! ❄', '#6b9fff');
+    closeReviewModal();
+
+    setTimeout(() => {
+      const reviewsSection = document.getElementById('reviews');
+      const top = reviewsSection.getBoundingClientRect().top + window.pageYOffset - 120;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }, 100);
+  });
+
+  // ===== ПОДЕЛИТЬСЯ =====
+  const shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', async () => {
+    const shareData = {
+      title: 'KWT — Премиум решения',
+      text: '🔥 KWT — лучшие решения для твоих побед!',
+      url: window.location.href
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        showToast('Спасибо, что делишься! ❄', '#6b9fff');
+      } else {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('Ссылка скопирована! 🔗', '#e63946');
+      }
+    } catch (err) {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('Ссылка скопирована! 🔗', '#e63946');
+      } catch (e) {
+        showToast('Не удалось скопировать ❄', '#e63946');
+      }
+    }
+  });
+
+  let toastTimer;
+  function showToast(text, color = '#e63946') {
+    toast.textContent = text;
+    toast.style.borderColor = color;
+    toast.style.boxShadow = `0 10px 40px ${color}66`;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  // ===== FAQ =====
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-question').addEventListener('click', () => {
+      document.querySelectorAll('.faq-item').forEach(other => {
+        if (other !== item) other.classList.remove('active');
+      });
+      item.classList.toggle('active');
+    });
+  });
+
+  // ===== НАВЕРХ =====
+  const scrollTopBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) scrollTopBtn.classList.add('show');
+    else scrollTopBtn.classList.remove('show');
+  });
+  scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ===== ПЛАВНЫЙ СКРОЛЛ =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 120;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
